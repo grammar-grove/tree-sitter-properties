@@ -252,8 +252,13 @@
               "type": "FIELD",
               "name": "default",
               "content": {
-                "type": "SYMBOL",
-                "name": "_content"
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_content"
+                },
+                "named": true,
+                "value": "default"
               }
             },
             {

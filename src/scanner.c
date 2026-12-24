@@ -1,34 +1,32 @@
+#include "tree_sitter/alloc.h"
 #include "tree_sitter/parser.h"
 
 enum TokenType { FAKE_EOL };
 
+// Per parser, never global: parsers on other threads run this scanner at the same time. ~keep
 typedef struct {
     bool reached_eof;
 } Scanner;
 
+void *tree_sitter_properties_external_scanner_create(void) { return ts_calloc(1, sizeof(Scanner)); }
+
+void tree_sitter_properties_external_scanner_destroy(void *payload) { ts_free(payload); }
+
+// The end of file ends the last line exactly once, so a second request at the same position must fail. ~keep
 bool tree_sitter_properties_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
-    Scanner *scanner = (Scanner *)payload;
+    Scanner *scanner = payload;
     lexer->result_symbol = FAKE_EOL;
-    return scanner->reached_eof = !scanner->reached_eof && valid_symbols[FAKE_EOL] && lexer->eof(lexer);
+    scanner->reached_eof = !scanner->reached_eof && valid_symbols[FAKE_EOL] && lexer->eof(lexer);
+    return scanner->reached_eof;
 }
 
 unsigned tree_sitter_properties_external_scanner_serialize(void *payload, char *buffer) {
-    Scanner *scanner = (Scanner *)payload;
-    buffer[0] = scanner->reached_eof ? 1 : 0;
+    Scanner *scanner = payload;
+    buffer[0] = (char)scanner->reached_eof;
     return 1;
 }
 
 void tree_sitter_properties_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
-    Scanner *scanner = (Scanner *)payload;
-    scanner->reached_eof = length > 0 && buffer[0] == 1;
-}
-
-void *tree_sitter_properties_external_scanner_create(void) {
-    Scanner *scanner = (Scanner *)malloc(sizeof(Scanner));
-    scanner->reached_eof = false;
-    return scanner;
-}
-
-void tree_sitter_properties_external_scanner_destroy(void *payload) {
-    free(payload);
+    Scanner *scanner = payload;
+    scanner->reached_eof = length > 0 && buffer[0] != 0;
 }

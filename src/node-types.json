@@ -1,5 +1,24 @@
 [
   {
+    "type": "default",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "escape",
+          "named": true
+        },
+        {
+          "type": "substitution",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "escape",
     "named": true,
     "fields": {}
@@ -91,15 +110,11 @@
     "named": true,
     "fields": {
       "default": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "escape",
-            "named": true
-          },
-          {
-            "type": "substitution",
+            "type": "default",
             "named": true
           }
         ]

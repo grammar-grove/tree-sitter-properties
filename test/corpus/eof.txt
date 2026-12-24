@@ -1,0 +1,17 @@
+=================
+No final newline
+=================
+
+# comment
+a=1
+b
+
+-----
+
+(file
+  (comment)
+  (property
+    (key)
+    (value))
+  (property
+    (key)))

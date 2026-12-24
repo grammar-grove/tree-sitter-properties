@@ -6,14 +6,14 @@
       "scope": "source.properties",
       "highlights": "queries/highlights.scm",
       "tags": "queries/tags.scm",
-      "file-types": [
-        "properties"
-      ],
-      "injection-regex": "^j?properties$"
+      "file-types": ["properties"],
+      "injection-regex": "^j?properties$",
+      "camelcase": "Properties",
+      "path": "."
     }
   ],
   "metadata": {
-    "version": "0.3.0",
+    "version": "0.4.0",
     "license": "MIT",
     "description": "Java properties grammar for tree-sitter",
     "authors": [
@@ -23,8 +23,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-properties",
-      "funding": "https://github.com/sponsors/ObserverOfTime"
+      "repository": "https://github.com/grammar-grove/tree-sitter-properties"
     }
   }
 }
