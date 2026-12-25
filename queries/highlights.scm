@@ -15,7 +15,7 @@
 (substitution
   (key) @function
   "::" @punctuation.special
-  (secret) @embedded)
+  (secret)? @embedded)
 
 (property [ "=" ":" ] @operator)
 
