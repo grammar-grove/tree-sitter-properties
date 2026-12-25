@@ -332,3 +332,14 @@ c ${d}
 (file
   (property (key) (value))
   (property (key) (value (substitution (key)))))
+
+=================
+An empty secret
+=================
+
+a=${b::}
+
+-----
+
+(file
+  (property (key) (value (substitution (key)))))
