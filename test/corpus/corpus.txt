@@ -257,3 +257,78 @@ path=${DIR:/var/${APP}}
         default: (default
           (substitution
             (key)))))))
+
+=================
+Keys and separators across continued lines
+=================
+
+ke\
+  y = v
+a \
+ = w
+\
+ b=1
+
+-----
+
+(file
+  (property (key) (value))
+  (property (key) (value))
+  (property (key) (value)))
+
+=================
+Unclosed openers and a trailing backslash are literal
+=================
+
+a=${x
+b[=1
+c=${}
+d=${e} ${f
+g=h\
+-----
+
+(file
+  (property (key) (value))
+  (property (key) (value))
+  (property (key) (value))
+  (property (key) (value (substitution (key))))
+  (property (key) (value)))
+
+=================
+Empty key
+=================
+
+=v
+: w
+
+-----
+
+(file
+  (property (value))
+  (property (value)))
+
+=================
+A separator ends the key inside brackets
+=================
+
+a[b c]=1
+d[e=f]
+
+-----
+
+(file
+  (property (key) (value))
+  (property (key) (value)))
+
+=================
+A dollar that touches the key belongs to it
+=================
+
+a${b}=1
+c ${d}
+
+-----
+
+(file
+  (property (key) (value))
+  (property (key) (value (substitution (key)))))

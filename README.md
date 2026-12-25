@@ -20,10 +20,12 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 
 ## Known limitations
 
-Where `java.util.Properties` accepts input this grammar does not:
+`java.util.Properties` has no substitutions: `${key}` and `[index]` are conventions of the tools that read these files,
+and an opener that nothing closes is plain text.
 
-- A key continued onto the next line with `\` is split into a key and a value.
-- A literal `${` or `[` that is never closed, and a lone `\` at the end of the file, give `ERROR` nodes.
+- To stay linear, an opener followed by more than 50 further openers before its closer is also read as plain text.
+- After a line holding only `\`, a following line that starts with `#` or `!` is read as a comment, where Java joins the
+  two into one key. Telling them apart would need the scanner to own every comment, for input no file has a use for.
 
 ## Develop
 
